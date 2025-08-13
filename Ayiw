@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Form Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+    }
+    .container {
+      display: flex;
+      width: 100%;
+    }
+    .form-section {
+      flex: 1;
+      padding: 20px;
+      background: #f9f9f9;
+      overflow-y: auto;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .image-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-left: 1px solid #ccc;
+    }
+    .image-section img {
+      max-width: 100%;
+      max-height: 90%;
+      object-fit: contain;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side Form -->
+    <div class="form-section">
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="businessName" />
+      </div>
+      <div class="form-group">
+        <label>Business ID</label>
+        <input type="text" id="businessId" />
+      </div>
+      <div class="form-group">
+        <label>Invoice ID</label>
+        <input type="text" id="invoiceId" />
+      </div>
+      <div class="form-group">
+        <label>Gov ID</label>
+        <input type="text" id="govId" />
+      </div>
+      <div class="form-group">
+        <label>Invoice Date</label>
+        <input type="date" id="invoiceDate" />
+      </div>
+      <div class="form-group">
+        <label>Supplier VAT</label>
+        <input type="text" id="supplierVat" />
+      </div>
+      <div class="form-group">
+        <label>Total Price</label>
+        <input type="number" step="0.01" id="totalPrice" />
+      </div>
+      <div class="form-group">
+        <label>Invoice Currency</label>
+        <select id="invoiceCurrency">
+          <option value="">Select currency</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="ILS">ILS</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Right Side Image -->
+    <div class="image-section">
+      <input type="file" id="imageUpload" accept="image/*" />
+      <img id="invoiceImage" src="" alt="Invoice Preview" />
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('imageUpload').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('invoiceImage').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
